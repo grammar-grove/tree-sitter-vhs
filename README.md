@@ -1,94 +1,36 @@
-# Tree-sitter VHS
+# tree-sitter-vhs
 
-Syntax Highlighting for [VHS `.tape` files](https://github.com/charmbracelet/vhs).
+[![CI](https://github.com/grammar-grove/tree-sitter-vhs/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-vhs/actions/workflows/ci.yml)
 
-![tree-sitter-vhs-banner](https://stuff.charm.sh/vhs/tree-sitter-vhs-banner.png)
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for VHS, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-<table>
+## Origin
 
-<tr>
-<td> Plain </td><td> Highlighted </td></tr>
-<tr>
-<td>
+Imported with its history from [charmbracelet/tree-sitter-vhs](https://github.com/charmbracelet/tree-sitter-vhs). Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-```
-# Where should we write the GIF?
-Output demo.gif
+## Use
 
-# 1200x600 terminal with 46px font.
-Set FontSize 46
-Set Width 1200
-Set Height 600
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-# Type a command in the terminal.
-Type "echo 'Welcome to VHS!'"
+## Develop
 
-# Pause for dramatic effect...
-Sleep 500ms
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-# Run the command by pressing enter.
-Enter
-
-# Admire the output for a bit.
-Sleep 5s
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
 ```
 
-</td>
-<td>
-
-```elixir
-# Where should we write the GIF?
-Output demo.gif
-
-# 1200x600 terminal with 46px font.
-Set FontSize 46
-Set Width 1200
-Set Height 600
-
-# Type a command in the terminal.
-Type "echo 'Welcome to VHS!'"
-
-# Pause for dramatic effect...
-Sleep 500ms
-
-# Run the command by pressing enter.
-Enter
-
-# Admire the output for a bit.
-Sleep 5s
-```
-
-</td>
-</tr>
-</table>
-
-## Integrations
-
-* [Neovim](https://github.com/nvim-treesitter/nvim-treesitter/blob/master/README.md#adding-parsers)
-* [Emacs](https://github.com/emacs-tree-sitter/tree-sitter-langs)
-
-## Feedback
-
-We’d love to hear your thoughts on this project. Feel free to drop us a note!
-
-* [Twitter](https://twitter.com/charmcli)
-* [The Fediverse](https://mastodon.social/@charmcli)
-* [Discord](https://charm.sh/chat)
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
 ## License
 
-[MIT](https://github.com/charmbracelet/vhs/raw/main/LICENSE)
-
-***
-
-Part of [Charm](https://charm.sh).
-
-<a href="https://charm.sh/">
-  <img
-    alt="The Charm logo"
-    width="400"
-    src="https://stuff.charm.sh/charm-badge.jpg"
-  />
-</a>
-
-Charm热爱开源 • Charm loves open source
+[MIT](LICENSE), with the upstream authors' copyright retained.

@@ -1,9 +1,14 @@
-node_modules
-build
+node_modules/
+build/
+tmp/
+__pycache__/
+*.so
+*.dylib
+*.dll
+*.o
+*.obj
+*.wasm
+*.log
+log.html
 .DS_Store
-
-# Ignore tree-sitter generated files
-tree-sitter.json
-tree-sitter-vhs.pc
-libtree-sitter-vhs.dylib
-libtree-sitter-vhs.a
+/poly.local.toml

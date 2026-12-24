@@ -1,0 +1,27 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "vhs",
+      "camelcase": "Vhs",
+      "scope": "source.vhs",
+      "path": ".",
+      "file-types": ["tape"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^vhs$"
+    }
+  ],
+  "metadata": {
+    "version": "0.2.0",
+    "license": "MIT",
+    "description": "VHS tape grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Charmbracelet, Inc"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-vhs"
+    }
+  }
+}
