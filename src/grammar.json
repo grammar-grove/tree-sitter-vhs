@@ -86,12 +86,40 @@
           "name": "env"
         },
         {
-          "type": "STRING",
-          "value": "Copy"
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "Copy"
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SYMBOL",
+                "name": "string"
+              }
+            }
+          ]
         },
         {
           "type": "STRING",
           "value": "Paste"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "delete"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "insert"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "scrollup"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "scrolldown"
         },
         {
           "type": "SYMBOL",
@@ -133,7 +161,7 @@
     },
     "control": {
       "type": "PATTERN",
-      "value": "Ctrl\\+(Alt\\+)?(Shift\\+)?([^/\\d/\\s:]|Enter)"
+      "value": "Ctrl\\+((Alt|Shift)\\+)*(Enter|Space|Backspace|Left|Right|Up|Down|[^\\d\\s:\\/])"
     },
     "alt": {
       "type": "PATTERN",
@@ -590,6 +618,138 @@
         }
       ]
     },
+    "delete": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "Delete"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "duration"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "integer"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "insert": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "Insert"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "duration"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "integer"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "scrollup": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "ScrollUp"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "duration"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "integer"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "scrolldown": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "ScrollDown"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "duration"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "integer"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
     "wait": {
       "type": "SEQ",
       "members": [
@@ -622,8 +782,16 @@
           ]
         },
         {
-          "type": "SYMBOL",
-          "name": "regex"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "regex"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -928,6 +1096,67 @@
               "name": "boolean"
             }
           ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "Rows"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "integer"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "Columns"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "integer"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "WaitTimeout"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "time"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "WaitPattern"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "regex"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "string"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -948,13 +1177,17 @@
         },
         {
           "type": "PATTERN",
-          "value": "[A-Za-z][A-Za-z0-9_]*"
+          "value": "[A-Za-z][A-Za-z0-9_.\\-\\/%]*"
+        },
+        {
+          "type": "PATTERN",
+          "value": "\\.[A-Za-z.\\-_\\/%][A-Za-z0-9_.\\-\\/%]*"
         }
       ]
     },
     "regex": {
       "type": "PATTERN",
-      "value": "\\/.*\\/"
+      "value": "\\/([^\\/\\\\\\r\\n]|\\\\.)*\\/"
     },
     "comment": {
       "type": "PATTERN",
@@ -973,8 +1206,25 @@
       "value": "\\{.*\\}"
     },
     "path": {
-      "type": "PATTERN",
-      "value": "[\\.\\-_\\/A-Za-z0-9%]+"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "[.\\-_\\/A-Za-z0-9%]+"
+        },
+        {
+          "type": "PATTERN",
+          "value": "\"[^\"\\n]*\""
+        },
+        {
+          "type": "PATTERN",
+          "value": "'[^'\\n]*'"
+        },
+        {
+          "type": "PATTERN",
+          "value": "`[^`\\n]*`"
+        }
+      ]
     },
     "duration": {
       "type": "SEQ",
@@ -1013,7 +1263,7 @@
     },
     "time": {
       "type": "PATTERN",
-      "value": "\\d*\\.?\\d+(ms|s)?"
+      "value": "\\d*\\.?\\d+(ms|s|m)?"
     },
     "boolean": {
       "type": "PATTERN",

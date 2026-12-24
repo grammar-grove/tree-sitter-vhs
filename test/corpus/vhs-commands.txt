@@ -1,0 +1,96 @@
+==========
+Delete, Insert and scroll keys
+==========
+
+Delete
+Delete@1 3
+Insert 2
+ScrollUp 4
+ScrollDown@500ms
+
+---
+
+(program
+  (command (delete))
+  (command (delete (duration (time)) (integer)))
+  (command (insert (integer)))
+  (command (scrollup (integer)))
+  (command (scrolldown (duration (time)))))
+
+==========
+Copy with a string, then Paste
+==========
+
+Copy "https://example.com/page"
+Paste
+
+---
+
+(program
+  (command (string))
+  (command))
+
+==========
+Rows, Columns and wait settings
+==========
+
+Set Rows 10
+Set Columns 40
+Set WaitTimeout 2m
+Set WaitPattern /ready>\/ $/
+
+---
+
+(program
+  (command (set (setting (integer))))
+  (command (set (setting (integer))))
+  (command (set (setting (time))))
+  (command (set (setting (regex)))))
+
+==========
+Wait without a pattern, and a comment holding slashes
+==========
+
+Wait
+Wait+Screen@5s
+Wait /done/ # see a/b/
+
+---
+
+(program
+  (command (wait))
+  (command (wait (waitOn) (duration (time))))
+  (command (wait (regex)))
+  (comment))
+
+==========
+Control keys with digits excluded and named keys
+==========
+
+Ctrl+Space
+Ctrl+Left
+Ctrl+Shift+Alt+a
+
+---
+
+(program
+  (command (control))
+  (command (control))
+  (command (control)))
+
+==========
+Bare words and quoted output paths
+==========
+
+Require docker-compose
+Source ./setup.tape
+Output "my demo.gif"
+Screenshot shots/first_frame.png
+
+---
+
+(program
+  (command (require (string)))
+  (command (source (string)))
+  (command (output (path)))
+  (command (screenshot (path))))
