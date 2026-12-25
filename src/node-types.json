@@ -267,6 +267,11 @@
     }
   },
   {
+    "type": "json",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "left",
     "named": true,
     "fields": {},
@@ -892,12 +897,16 @@
     "named": true
   },
   {
-    "type": "json",
-    "named": true
+    "type": "ms",
+    "named": false
   },
   {
     "type": "regex",
     "named": true
+  },
+  {
+    "type": "s",
+    "named": false
   },
   {
     "type": "shift",

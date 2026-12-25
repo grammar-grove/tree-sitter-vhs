@@ -119,3 +119,24 @@ Type `ls`
   (command
     (type
       (string))))
+
+==================
+Theme over several lines and a detached typing unit
+==================
+
+Set Theme { "name": "x",
+  "black": "#000000"
+}
+Set TypingSpeed 100 ms
+
+---
+
+(program
+  (command
+    (set
+      (setting
+        (json))))
+  (command
+    (set
+      (setting
+        (time)))))

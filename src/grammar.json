@@ -925,6 +925,27 @@
             {
               "type": "SYMBOL",
               "name": "time"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "ms"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "s"
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
             }
           ]
         },
@@ -1202,8 +1223,17 @@
       "value": "\\d+"
     },
     "json": {
-      "type": "PATTERN",
-      "value": "\\{.*\\}"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "\\{.*\\}"
+        },
+        {
+          "type": "PATTERN",
+          "value": "\\{[^}]*\\}"
+        }
+      ]
     },
     "path": {
       "type": "CHOICE",

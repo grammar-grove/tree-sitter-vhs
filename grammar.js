@@ -73,7 +73,8 @@ module.exports = grammar({
         seq("PlaybackSpeed", $.float),
         seq("Height", $.integer),
         seq("LetterSpacing", $.float),
-        seq("TypingSpeed", $.time),
+        // The unit may stand apart from the number.
+        seq("TypingSpeed", $.time, optional(choice("ms", "s"))),
         seq("LineHeight", $.float),
         seq("Padding", $.float),
         seq("Theme", choice($.json, $.string)),
@@ -104,7 +105,8 @@ module.exports = grammar({
     comment: ($) => /#.*/,
     float: ($) => /\d*\.?\d+/,
     integer: ($) => /\d+/,
-    json: ($) => /\{.*\}/,
+    // VHS reads a theme up to the first `}`, across lines.
+    json: ($) => choice(/\{.*\}/, /\{[^}]*\}/),
     path: ($) => choice(/[.\-_\/A-Za-z0-9%]+/, /"[^"\n]*"/, /'[^'\n]*'/, /`[^`\n]*`/),
     duration: ($) => seq("@", $.time),
     waitOn: ($) => seq("+", choice("Screen", "Line")),
