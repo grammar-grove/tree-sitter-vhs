@@ -91,8 +91,15 @@ module.exports = grammar({
         seq("WaitPattern", choice($.regex, $.string)),
       ),
 
+    // VHS ends a quoted string at its closing quote or at the end of the line, whichever comes first.
     string: ($) =>
-      choice(/"[^"]*"/, /'[^']*'/, /`[^`]*`/, /[A-Za-z][A-Za-z0-9_.\-\/%]*/, /\.[A-Za-z.\-_\/%][A-Za-z0-9_.\-\/%]*/),
+      choice(
+        /"[^"\r\n]*"?/,
+        /'[^'\r\n]*'?/,
+        /`[^`\r\n]*`?/,
+        /[A-Za-z][A-Za-z0-9_.\-\/%]*/,
+        /\.[A-Za-z.\-_\/%][A-Za-z0-9_.\-\/%]*/,
+      ),
     regex: ($) => /\/([^\/\\\r\n]|\\.)*\//,
     comment: ($) => /#.*/,
     float: ($) => /\d*\.?\d+/,

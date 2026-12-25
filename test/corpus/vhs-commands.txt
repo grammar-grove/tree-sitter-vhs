@@ -94,3 +94,28 @@ Screenshot shots/first_frame.png
   (command (source (string)))
   (command (output (path)))
   (command (screenshot (path))))
+
+====================================
+Quoted strings end at the line break
+====================================
+
+Set Shell "bash
+Type 'echo
+Enter
+Type `ls`
+
+---
+
+(program
+  (command
+    (set
+      (setting
+        (string))))
+  (command
+    (type
+      (string)))
+  (command
+    (enter))
+  (command
+    (type
+      (string))))
